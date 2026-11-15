@@ -260,7 +260,12 @@ def main(argv=None):
         fails.append("unexpected font(s): %s (a fallback font means the subset is stale "
                      "- rerun mk_fonts_*)" % ", ".join(unexpected))
     if missing:
-        fails.append("expected font(s) not embedded: %s" % ", ".join(missing))
+        # the body face is mandatory; a display face may go unused when every
+        # heading is drawn with the body face (e.g. a CJK-only edition)
+        if args.kind == "dual" and missing == ["DualHead"] and hist:
+            warns.append("display face DualHead unused (all headings drawn with DualBody)")
+        else:
+            fails.append("expected font(s) not embedded: %s" % ", ".join(missing))
 
     toc = doc.get_toc()
     info.append("bookmarks : %d" % len(toc))

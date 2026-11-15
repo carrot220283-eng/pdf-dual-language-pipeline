@@ -21,7 +21,7 @@ way — omissions are silent.
    line counts, marker alignment, font count, page pairing, bookmark targets — plus human eyeballing of rendered
    pages. No "translation quality score" theatre.
 4. **Fail closed on fonts.** A missing glyph silently becomes a system font substitution that ruins the book.
-   The pipeline embeds exactly three renamed subsets and fails if a fourth appears.
+   The pipeline embeds at most three renamed subsets (body mandatory, display faces only when used) and fails if a fourth appears.
 5. **Atomic delivery.** Build to `out/`, verify, then replace the destination in one `os.replace`. An interrupted
    build never leaves a half-written deliverable.
 6. **Resumable by construction.** Long books are split into units with a ledger (`units.json`, `units.tsv`);

@@ -42,7 +42,7 @@ python examples/make_demo.py --lang zh
 python examples/make_demo.py --lang fr
 ```
 
-Output: `demo/deliver/handmade-paper-zh.pdf` — 4 pages, two panels each, 3 embedded fonts, QA passed.
+Output: `demo/deliver/handmade-paper-zh.pdf` — 5 pages (title, note, 3 content spreads), 2–3 embedded fonts, QA passed.
 
 Real book:
 
@@ -79,7 +79,7 @@ Big books (≥120 pages) are split into units and dispatched in 7-page slices:
 | `check_dual.py` | line-count drift, marker misalignment, ASCII quotes, untranslated pages, exotic characters that force font fallback |
 | `mk_fonts_dual.py` + `glyphchk.py` | missing glyphs, stale subsets, fourth font |
 | `build_dual.py` | continuation pages repeat the same source image; page label comes from `pgnum.tsv` when printed folios jump |
-| `qa.py` | two engines disagree on page count, fonts ≠ 3, page pairing broken, bookmark out of range, text on images, blocks outside the margin |
+| `qa.py` | two engines disagree on page count, fonts > 3, page pairing broken, bookmark out of range, text on images, blocks outside the margin |
 | `deliver.py` | re-verifies pages + fonts, copies under a temp name, `os.replace` atomically; busy file → `（修订）` copy |
 
 ### Languages
@@ -135,7 +135,7 @@ pip install pymupdf fonttools pypdfium2
 python examples/make_demo.py --lang zh     # 内置译文，不需要模型
 ```
 
-产出 `demo/deliver/handmade-paper-zh.pdf`：4 页、双栏、3 个内嵌字体、QA 通过。
+产出 `demo/deliver/handmade-paper-zh.pdf`：5 页（封面、说明页、3 张对照页）、双栏、2–3 个内嵌字体、QA 通过。
 
 真实书籍按 `SKILL.md` 的五步走：`prep_dual` → `extract_pages` → 转写/翻译 → `check_dual` + 字体 + 构建 → `qa` + `deliver`。
 

@@ -42,7 +42,7 @@ Missing font ⇒ the script exits with the candidate list and a `meta.json` exam
 
 ## 4. Font contract
 
-Every build embeds exactly three faces, renamed so readers cannot substitute a system font:
+Every build embeds at most three faces (the body face is mandatory; a display face appears only when something is drawn with it), renamed so readers cannot substitute a system font:
 
 | file | family | used for |
 |---|---|---|
@@ -50,7 +50,7 @@ Every build embeds exactly three faces, renamed so readers cannot substitute a s
 | `fonts/Head.ttf` | `DualHead` | Latin display: chapter/section headings, title page |
 | `fonts/HeadReg.ttf` | `DualHeadReg` | title-page byline, source-language title line |
 
-A fourth face means a fallback slipped in (a glyph was missing from the subset) — `qa.py` fails the build.
+A fourth face means a fallback slipped in (a glyph was missing from the subset) — `qa.py` fails the build. A missing body face fails too; an unused display face is a warning.
 
 ## 5. Right-to-left and complex scripts
 
