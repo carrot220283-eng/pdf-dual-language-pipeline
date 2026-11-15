@@ -6,6 +6,12 @@
 
 ![Chinese facing-page demo](docs/images/demo-zh-page.png)
 
+*Same pipeline, two target scripts — Chinese (CJK typography) and French (Latin typography):*
+
+| Chinese target | French target |
+|---|---|
+| ![zh](docs/images/demo-zh-figure.png) | ![fr](docs/images/demo-fr-page.png) |
+
 ---
 
 ## English
