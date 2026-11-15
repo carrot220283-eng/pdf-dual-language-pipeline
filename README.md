@@ -1,5 +1,13 @@
 # pdf-dual-language-pipeline
 
+<p align="center">
+  <a href="https://github.com/carrot220283-eng/pdf-dual-language-pipeline/actions/workflows/validate.yml">
+    <img alt="CI: validate" src="https://github.com/carrot220283-eng/pdf-dual-language-pipeline/actions/workflows/validate.yml/badge.svg?branch=main">
+  </a>
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue">
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-blue">
+</p>
+
 **Turn any PDF into a facing-page bilingual edition — translation on the left, the original page untouched on the right.**
 
 **把任意 PDF 做成左右对照的双语版：左边译文，右边原页扫描图，一个像素都不改。**
