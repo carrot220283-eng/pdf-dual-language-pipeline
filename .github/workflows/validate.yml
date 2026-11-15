@@ -25,5 +25,9 @@ jobs:
           python scripts/lang.py --detect "bonjour le monde" | grep latin
       - name: End-to-end demo (latin target, system fonts)
         run: python examples/make_demo.py --lang fr
-      - name: QA gate on the demo build
-        run: python scripts/qa.py demo/project-fr --kind dual --no-render
+      - name: End-to-end demo (CJK target, system fonts)
+        run: python examples/make_demo.py --lang zh
+      - name: QA gate on the demo builds
+        run: |
+          python scripts/qa.py demo/project-fr --kind dual --no-render
+          python scripts/qa.py demo/project-zh --kind dual --no-render

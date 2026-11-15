@@ -5,6 +5,10 @@ r"""Build a tiny demo book and run the whole pipeline on it.
     python examples/make_demo.py --lang fr      # English -> French
     python examples/make_demo.py --lang zh --keep   # keep the intermediate project
 
+Two target languages ship in the demo (zh = CJK typography, fr = Latin
+typography). Any other language needs only a locale file plus a font mapping -
+see references/languages.md.
+
 The demo text is original (no third-party rights), 3 pages, with a heading
 hierarchy, a figure marker and a note page. It runs the real CLI, one command
 per pipeline stage, so the console output doubles as the expected log.
@@ -128,8 +132,8 @@ def run(cmd, cwd):
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="make_demo.py",
                                  description="Build a 3-page demo book and run the full pipeline.")
-    ap.add_argument("--lang", default="zh", choices=["zh", "fr", "ja"],
-                    help="target language (default zh)")
+    ap.add_argument("--lang", default="zh", choices=["zh", "fr"],
+                    help="target language of the demo (zh = CJK, fr = Latin; default zh)")
     ap.add_argument("--out", default=None, help="demo folder (default <repo>/demo)")
     ap.add_argument("--keep", action="store_true", help="keep the project folder after the build")
     args = ap.parse_args(argv)

@@ -28,8 +28,9 @@ lang.profile("zh")
 2. `scripts/lang.py` — add the code to `LANG_SCRIPTS` (and to `FONT_CANDIDATES` / `BOLD_CANDIDATES` if the
    script is new).
 3. Run `python scripts/lang.py --show <lang>` and `python scripts/lang.py --detect "sample text"`.
-4. Rebuild the demo with `--lang <lang>` (translations are embedded for `zh`, `fr`, `ja`; other languages need
-   your own `src/` + `trans/` to exercise the path).
+4. Rebuild the demo with `--lang <lang>` for the two languages with embedded demo text (`zh` = CJK,
+   `fr` = Latin). For any other language, run `prep_dual.py` on your own PDF and write `src/` + `trans/`
+   yourself — the rest of the pipeline is language-agnostic.
 
 ## 3. Font resolution order
 
