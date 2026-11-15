@@ -59,21 +59,26 @@ TYPO = {
 
 # font candidates, first existing wins; the builder never assumes a family name
 FONT_CANDIDATES = {
-    "han": ["msyh.ttc", "msyh.ttf", "NotoSansCJKsc-Regular.otf", "SourceHanSansSC-Regular.otf",
+    "han": ["msyh.ttc", "msyh.ttf", "NotoSansCJKsc-Regular.otf", "NotoSansCJK-Regular.ttc",
+            "SourceHanSansSC-Regular.otf", "NotoSansSC-Regular.otf",
             "PingFang.ttc", "Hiragino Sans GB.ttc"],
-    "kana": ["YuGothic.ttf", "YuGothR.ttc", "meiryo.ttc", "msgothic.ttc", "NotoSansCJKjp-Regular.otf"],
-    "hangul": ["malgun.ttf", "malgunbd.ttf", "NotoSansCJKkr-Regular.otf", "AppleSDGothicNeo.ttc"],
-    "latin": ["times.ttf", "georgia.ttf", "DejaVuSerif.ttf", "LiberationSerif-Regular.ttf"],
-    "cyrillic": ["times.ttf", "DejaVuSerif.ttf", "LiberationSerif-Regular.ttf"],
-    "greek": ["times.ttf", "DejaVuSerif.ttf"],
+    "kana": ["YuGothic.ttf", "YuGothR.ttc", "meiryo.ttc", "msgothic.ttc",
+             "NotoSansCJKjp-Regular.otf", "NotoSansCJK-Regular.ttc"],
+    "hangul": ["malgun.ttf", "malgunbd.ttf", "NotoSansCJKkr-Regular.otf",
+               "NotoSansCJK-Regular.ttc", "AppleSDGothicNeo.ttc"],
+    "latin": ["times.ttf", "georgia.ttf", "DejaVuSerif.ttf", "DejaVuSans.ttf",
+              "LiberationSerif-Regular.ttf"],
+    "cyrillic": ["times.ttf", "DejaVuSerif.ttf", "DejaVuSans.ttf", "LiberationSerif-Regular.ttf"],
+    "greek": ["times.ttf", "DejaVuSerif.ttf", "DejaVuSans.ttf"],
     "arabic": ["arial.ttf", "DejaVuSans.ttf", "NotoNaskhArabic-Regular.ttf"],
     "hebrew": ["arial.ttf", "DejaVuSans.ttf", "NotoSerifHebrew-Regular.ttf"],
     "thai": ["leelawui.ttf", "tahoma.ttf", "NotoSerifThai-Regular.ttf"],
     "devanagari": ["mangal.ttf", "NotoSansDevanagari-Regular.ttf"],
 }
 BOLD_CANDIDATES = {
-    "latin": ["timesbd.ttf", "georgiab.ttf", "DejaVuSerif-Bold.ttf", "LiberationSerif-Bold.ttf"],
-    "cyrillic": ["timesbd.ttf", "DejaVuSerif-Bold.ttf"],
+    "latin": ["timesbd.ttf", "georgiab.ttf", "DejaVuSerif-Bold.ttf", "DejaVuSans-Bold.ttf",
+              "LiberationSerif-Bold.ttf"],
+    "cyrillic": ["timesbd.ttf", "DejaVuSerif-Bold.ttf", "DejaVuSans-Bold.ttf"],
     "greek": ["timesbd.ttf", "DejaVuSerif-Bold.ttf"],
 }
 # hint shown when no font is found, per platform family
@@ -145,11 +150,26 @@ def ui_strings(lang):
     return base
 
 
+def _font_index(fonts_dir, max_depth=3):
+    """Map lowercase filename -> path, walking subdirectories (Linux font trees)."""
+    index = {}
+    if not fonts_dir or not os.path.isdir(fonts_dir):
+        return index
+    base_depth = fonts_dir.rstrip("\\/").count(os.sep)
+    for dirpath, dirnames, filenames in os.walk(fonts_dir):
+        if dirpath.count(os.sep) - base_depth >= max_depth:
+            dirnames[:] = []
+        for name in filenames:
+            index.setdefault(name.lower(), os.path.join(dirpath, name))
+    return index
+
+
 def font_paths(lang, fonts_dir, meta_fonts=None):
     """Resolve body/head/head_bold font files: meta.json wins, then candidates."""
     code = norm_lang(lang)
     scr = (scripts_of(code) or ["latin"])[0]
     meta_fonts = meta_fonts or {}
+    index = _font_index(fonts_dir) if fonts_dir else {}
 
     def pick(name, candidates):
         wanted = meta_fonts.get(name)
@@ -157,11 +177,18 @@ def font_paths(lang, fonts_dir, meta_fonts=None):
             cand = wanted if os.path.isabs(wanted) else os.path.join(fonts_dir, wanted)
             if os.path.exists(cand):
                 return cand
+            # allow an explicit basename that lives in a subdirectory
+            found = index.get(os.path.basename(wanted).lower())
+            if found:
+                return found
             return None                     # explicit choice missing is an error upstream
         for fname in candidates:
             cand = os.path.join(fonts_dir, fname)
             if os.path.exists(cand):
                 return cand
+            found = index.get(fname.lower())
+            if found:
+                return found
         return None
 
     body = pick("body", FONT_CANDIDATES.get(scr, FONT_CANDIDATES["latin"]))
