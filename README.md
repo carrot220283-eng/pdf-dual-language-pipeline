@@ -12,6 +12,10 @@
 |---|---|
 | ![zh](docs/images/demo-zh-figure.png) | ![fr](docs/images/demo-fr-page.png) |
 
+*Four pages of the Chinese build, in reading order (title → spreads):*
+
+![Chinese build walkthrough](docs/images/demo-zh.gif)
+
 ---
 
 ## English
