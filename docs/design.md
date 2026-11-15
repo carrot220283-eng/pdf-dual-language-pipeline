@@ -60,6 +60,6 @@ way — omissions are silent.
 ## Roadmap
 
 - Optional translation-memory cache keyed by `(source hash, target lang)` to make retranslation cheap.
-- A `--audit` mode that renders the left and right panels side by side at higher dpi for review.
+- A review mode (not implemented) that renders the left and right panels at higher dpi for eyeballing.
 - RTL shaping verification (Arabic/Hebrew) with a real test book.
 - CI that runs the demo for `zh`, `fr`, `ja` and diffs page counts, font sets and pairing output.

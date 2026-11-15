@@ -38,6 +38,17 @@ No document classification. No single-language reflow. One pipeline for every PD
 - **Fonts are subset and renamed** (`DualBody` / `DualHead` / `DualHeadReg`). If a fourth font appears, a fallback
   font slipped in — QA fails the build instead of shipping tofu.
 
+### What breaks (and what the pipeline does about it)
+
+| Symptom | Real cause | Guard in the pipeline |
+|---|---|---|
+| Whole scan looks inverted / grey | raw embedded image stream, flipped or masked | `extract_pages.py` renders + aborts when >30% of pages are <45% white |
+| Paragraphs silently missing | trusting the PDF text layer, or heuristics that "drop headings" | transcription comes from the page image; `check_dual.py` compares line counts per page |
+| Tofu boxes in headings | target-script text drawn with a Latin-only face | `lang.py` routes target-script runs to the body face; `glyphchk.py` fails on a missing glyph |
+| Reader substitutes a system font | fonts not subset or not renamed | three renamed subsets; `qa.py` fails if a fourth face appears |
+| Text printed on top of a figure | image placed after the text flow | figures are independent blocks; QA flags >25% text/image overlap |
+| Footer page numbers don't match the book | unnumbered front matter | `pgnum.tsv` (pdf → printed) beats `printed_offset`; QA accepts increasing numbers |
+
 ### Quickstart
 
 ```bash
@@ -49,6 +60,12 @@ python examples/make_demo.py --lang fr
 ```
 
 Output: `demo/deliver/handmade-paper-zh.pdf` — 5 pages (title, note, 3 content spreads), 2–3 embedded fonts, QA passed.
+
+Verify the whole thing in one command (builds both languages in a temp dir, re-opens each PDF, runs the QA gate):
+
+```bash
+python tests/smoke.py
+```
 
 Real book:
 
@@ -102,6 +119,7 @@ scripts/                  11 pipeline scripts + lang.py
 references/               pipeline, pitfalls, glossary, languages
 assets/                   brief template, units template, locales/
 examples/make_demo.py     builds the demo book end to end
+tests/smoke.py            end-to-end check (both demo languages)
 docs/design.md            product rationale, tradeoffs, metrics
 docs/images/              screenshots used above
 ```
@@ -134,6 +152,17 @@ MIT licensed.
 - **排版跟随目标语言。** `lang.py` 决定行高、首行缩进、两端对齐、加粗策略（CJK 用描边伪粗，拉丁用真粗体字脸）和 UI 文案。
 - **字体做子集并改名**（`DualBody` / `DualHead` / `DualHeadReg`）。出现第 4 个字体就说明混进了回退字体，QA 直接判失败。
 
+### 会坏在哪（以及流水线怎么拦）
+
+| 现象 | 真实原因 | 拦截点 |
+|---|---|---|
+| 整本发黑、像负片 | 原始嵌入流被翻转或带蒙版 | `extract_pages.py` 自己渲染，白占比 <45% 的页超 30% 直接中止 |
+| 段落静默丢失 | 信了 PDF 文字层，或用“删标题”之类启发式 | 转写只来自页图；`check_dual.py` 逐页比行数 |
+| 标题变成豆腐块 | 目标文字用只有拉丁字的字脸绘制 | `lang.py` 把目标文字路由到正文字脸；`glyphchk.py` 缺字即失败 |
+| 读者端字体被替换 | 字体没子集化或没改名 | 三个改名子集；出现第 4 个字体 QA 判失败 |
+| 文字压在插图上 | 图片在文字流之后才放 | 插图独立成块；QA 查 >25% 的文字/图片重叠 |
+| 页脚页码与原书对不上 | 书前有未编号页 | `pgnum.tsv`（PDF→印刷页）优先于 `printed_offset`；QA 只要求递增 |
+
 ### 快速开始
 
 ```bash
@@ -142,6 +171,12 @@ python examples/make_demo.py --lang zh     # 内置译文，不需要模型
 ```
 
 产出 `demo/deliver/handmade-paper-zh.pdf`：5 页（封面、说明页、3 张对照页）、双栏、2–3 个内嵌字体、QA 通过。
+
+一条命令验证整条流水线（中英两版都构建到临时目录、重新打开 PDF、跑质量门）：
+
+```bash
+python tests/smoke.py
+```
 
 真实书籍按 `SKILL.md` 的五步走：`prep_dual` → `extract_pages` → 转写/翻译 → `check_dual` + 字体 + 构建 → `qa` + `deliver`。
 
