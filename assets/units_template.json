@@ -1,0 +1,24 @@
+{
+  "book": "sample-book",
+  "title": "Sample Book",
+  "source_lang": "en",
+  "target_lang": "zh",
+  "total_pages": 533,
+  "printed_offset": -11,
+  "page_images": "1653x2339 @200dpi, black on white (mean white 89.9%)",
+  "layout": "single column, figures full width, chapter openings on odd pages",
+  "units": [
+    {"id": "U01", "start": 1, "end": 43, "section": "front matter + Chapter One"},
+    {"id": "U02", "start": 44, "end": 87, "section": "Chapter Two"},
+    {"id": "U03", "start": 88, "end": 131, "section": "Chapter Three"},
+    {"id": "U04", "start": 132, "end": 175, "section": "Chapter Four, part 1"},
+    {"id": "U05", "start": 176, "end": 219, "section": "Chapter Four, part 2"},
+    {"id": "U06", "start": 220, "end": 263, "section": "Chapter Five"},
+    {"id": "U07", "start": 264, "end": 307, "section": "Chapter Six"},
+    {"id": "U08", "start": 308, "end": 351, "section": "Chapter Seven"},
+    {"id": "U09", "start": 352, "end": 395, "section": "Chapter Eight"},
+    {"id": "U10", "start": 396, "end": 439, "section": "Chapter Nine"},
+    {"id": "U11", "start": 440, "end": 492, "section": "Chapter Ten"},
+    {"id": "U12", "start": 493, "end": 533, "section": "appendices + index"}
+  ]
+}

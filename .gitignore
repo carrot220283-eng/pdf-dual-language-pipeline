@@ -1,0 +1,23 @@
+# build outputs and demo artifacts
+demo/
+out/
+qa/
+*.pdf
+!docs/images/*.pdf
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# project scratch
+_selftest/
+*.source.txt
