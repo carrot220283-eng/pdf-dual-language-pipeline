@@ -22,6 +22,8 @@ def main():
     a = ap.parse_args()
     src, trans = read_all(a.proj, "src"), read_all(a.proj, "trans")
     fails = []
+    if not src:
+        fails.append("no src pages: nothing to gate (empty project must not pass)")
     if set(src) != set(trans):
         fails.append(f"page mismatch src={len(src)} trans={len(trans)} "
                      f"missing_trans={sorted(set(src)-set(trans))[:5]}")
@@ -33,7 +35,8 @@ def main():
             fails.append(f"{name}: line count src={len(s.splitlines())} trans={len(t.splitlines())}")
         # Skip-note / registry / summary pages are excluded from the ratio;
         # they are checked by element presence in magazine grading QA.
-        if "[NOTE]" in t or "（提要）" in t or "(summary)" in t.lower():
+        if ("[NOTE]" in t or "（提要）" in t or "（登记）" in t
+                or "（标注跳过）" in t or "(summary)" in t.lower()):
             continue
         total_tgt += len(tgt.findall(t))
         total_src_letters += len(re.findall(r"[A-Za-z]", s))
@@ -42,6 +45,9 @@ def main():
                       "source_letters": total_src_letters,
                       "ratio": round(ratio, 3), "min_ratio": a.min_ratio},
                      ensure_ascii=False))
+    if src and not total_src_letters:
+        print("NOTE all pages are summary/registry/skip-note; ratio gate N/A, "
+              "check B/C/D elements per magazine-grading.md")
     if total_src_letters and ratio < a.min_ratio:
         fails.append(f"ratio {ratio:.3f} < {a.min_ratio}: translation volume too low "
                      "(condensed or untranslated?)")
