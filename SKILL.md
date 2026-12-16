@@ -101,3 +101,5 @@ python scripts/completeness_gate.py "<proj>"   # 译文量/原文量、段落覆
 - `references/magazine-grading.md` — 分级细则、提要/登记格式、拆期规则
 - `references/pitfalls.md` — 事故清单（现象 → 根因 → 对策）
 - `references/languages.md` / `references/glossary-template.md` — 语言 profile、术语表
+
+规则冲突时以本文件为准，assets/ 与 references/ 模板只是执行副本，发现不一致按本文件执行并报告。

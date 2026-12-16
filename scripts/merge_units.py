@@ -193,8 +193,8 @@ def main(argv=None):
         print("PROBLEMS (%d):" % len(problems))
         for p in problems[:15]:
             print("  " + p)
-    if missing:
-        print("NOT READY: build_dual.py only after every page has src+trans.")
+    if missing or problems:
+        print("NOT READY: fix missing pages / problems before build_dual.py.")
         return 1
     print("READY: mk_fonts_dual.py -> build_dual.py -> glyphchk.py -> qa.py -> deliver.py")
     return 0

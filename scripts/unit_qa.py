@@ -156,7 +156,7 @@ def main(argv=None):
         description="Deep per-unit QA (coverage, alignment, punctuation, exotic Unicode).")
     ap.add_argument("proj", help="project directory holding units.json")
     ap.add_argument("units", nargs="*", help="unit ids (default: all)")
-    ap.add_argument("--strict", action="store_true", help="unused reserved flag")
+    ap.add_argument("--strict", action="store_true", help="fail on missing pages too (default: missing also fails)")
     ap.add_argument("--src-dir", default="src", help="transcription folder name (default src)")
     args = ap.parse_args(argv)
 
@@ -203,7 +203,7 @@ def main(argv=None):
             msg = "     ! ... %d more" % (len(r["issues"]) - 5)
             print(msg)
             report.append(msg)
-        total_bad += len(r["issues"])
+        total_bad += len(r["issues"]) + len(r["missing"])
     summary = "---- units=%d issues=%d" % (len(units), total_bad)
     print(summary)
     report.append(summary)

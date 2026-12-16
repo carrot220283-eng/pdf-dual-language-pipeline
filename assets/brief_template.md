@@ -8,7 +8,7 @@ Page numbers are **PDF page numbers of the whole book**, not printed folios.
 - Open `<proj>/pages/p{START}.jpg` first. Pages must be **black text on white paper**. If a page is inverted,
   black-background or unreadable, stop and report it — do not "fix" it yourself.
 - Read `<proj>/GLOSSARY.md` (terms) and `<proj>/BRIEF.md` (this file) before the first page.
-- Never use the PDF text layer. Transcribe from the image only.
+- Transcribe from the page image. Use extracted text only if meta.json route=extract (set by textlayer_probe.py); otherwise never touch the PDF text layer or OCR.
 
 ## 1. Per page, three steps
 

@@ -199,6 +199,10 @@ def check_page(proj, num, strict, target_finder=None, source_finder=None,
             elif ratio > hi:
                 warns.append("length ratio %.2f > %.2f - check for added text"
                              % (ratio, hi))
+    src_nums = sorted(re.findall(r"\d+(?:\.\d+)?", o_text))
+    tr_nums = sorted(re.findall(r"\d+(?:\.\d+)?", t_text))
+    if src_nums != tr_nums and "[NOTE]" not in o_text:
+        warns.append("number tokens differ src=%s trans=%s" % (src_nums[:8], tr_nums[:8]))
     if "[?]" in o_text and "[?]" not in t_text:
         warns.append("%s has [?] but trans dropped the marker" % sd)
 
@@ -235,14 +239,19 @@ def main(argv=None):
         # so only the length/ratio gates stay meaningful
         source_finder = target_finder
     band = meta.get("ratio")
+    if band is None and target_lang in ("zh", "ja", "ko"):
+        band = [0.22, 0.80]  # default completeness band for CJK targets
     ratio_band = None
     if isinstance(band, (list, tuple)) and len(band) == 2:
         try:
             ratio_band = (float(band[0]), float(band[1]))
         except (TypeError, ValueError):
             ratio_band = None
+    pages_dir = os.path.join(proj, "pages")
+    if not os.path.isdir(pages_dir) and os.path.isdir(os.path.join(proj, "..", "pages")):
+        pages_dir = os.path.join(proj, "..", "pages")  # unit dir shares book-level pages/
     valid = set()
-    for name in os.listdir(os.path.join(proj, "pages")):
+    for name in os.listdir(pages_dir) if os.path.isdir(pages_dir) else []:
         m = re.match(r"p(\d+)\.jpg$", name)
         if m:
             valid.add(int(m.group(1)))
